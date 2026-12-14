@@ -1,0 +1,31 @@
+
+@extends('layouts.app')
+
+@section('title', 'Add Institution | NEBEL LMS')
+@section('page_title', 'Register New Institution')
+
+@section('content')
+
+<div class="card card-primary">
+    <div class="card-header">
+        <h3 class="card-title">Institution Information</h3>
+    </div>
+
+    <form action="{{ route('institutions.store') }}" method="POST">
+        @csrf
+
+        <div class="card-body">
+
+            @if($errors->any())
+                <div class="alert alert-danger">
+                    Tafadhali rekebisha taarifa zenye makosa.
+                </div>
+            @endif
+
+            @include('institutions._form')
+
+        </div>
+    </form>
+</div>
+
+@endsection
